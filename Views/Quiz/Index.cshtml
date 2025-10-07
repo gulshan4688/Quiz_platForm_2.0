@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Quiz_platfrom.Models.Question>
+
+<h2>Select a Topic</h2>
+
+<div class="btn-group mb-4">
+    <a asp-action="Index" asp-route-topic="" class="btn btn-outline-secondary" > All </a>
+
+    @* we have a button [ALL] now we have to render all the topics below so we can select them later on   *@
+
+    @foreach (var topic in (List<string>)ViewBag.Topics) {
+        <a asp-action="Index" asp-route-topic="@topic" 
+            class="btn mx-1 @(ViewBag.SelectedTopic == topic ? "btn-primary  " : "btn-outline-secondary") ">
+            @topic
+        </a>
+    }
+</div>
+
+@if (Model.Any()) {
+    <form asp-controller="Quiz" asp-action="StartQuiz" method="get">
+        <input type="hidden" name="topic" value="@ViewBag.SelectedTopic" />
+        <button type="submit" class="btn btn-success">Start Quiz  😉</button>
+    </form>
+    @* Upar form aa gaya with start quiz button aur niche humne question ke list ko render kr diya .. 😁😁  *@
+<ul class="list-group mt-3">
+    @foreach (var q in Model) {
+        <li class="list-group-item">@q.Ques</li>
+    }
+    </ul>
+}
+else
+{
+    <div class="d-flex justify-content-center align-items-center mt-4">
+        <h3 class="text-center text-danger">No questions found for this topic !!!!!!</h3>
+    </div>
+}

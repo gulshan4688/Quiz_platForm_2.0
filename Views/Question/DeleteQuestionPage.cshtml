@@ -1,0 +1,84 @@
+﻿@model Quiz_platfrom.Models.Question
+@{
+    ViewData["Title"] = "Delete Question";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0 text-danger fw-bolder ">Delete Question</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="DeleteQuestion" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Ques" class="form-label"></label>
+                            <textarea asp-for="Ques" class="form-control" rows="3" placeholder="Enter question text"></textarea>
+                            <span asp-validation-for="Ques" class="text-danger"></span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="OptionA" class="form-label">Option A</label>
+                                <input asp-for="OptionA" class="form-control" />
+                                <span asp-validation-for="OptionA" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="OptionB" class="form-label">Option B</label>
+                                <input asp-for="OptionB" class="form-control" />
+                                <span asp-validation-for="OptionB" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="OptionC" class="form-label">Option C</label>
+                                <input asp-for="OptionC" class="form-control" />
+                                <span asp-validation-for="OptionC" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="OptionD" class="form-label">Option D</label>
+                                <input asp-for="OptionD" class="form-control" />
+                                <span asp-validation-for="OptionD" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="form-label d-block">Correct Option</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="CorrectOption" value="A" id="optA">
+                                    <label class="form-check-label" for="optA">A</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="CorrectOption" value="B" id="optB">
+                                    <label class="form-check-label" for="optB">B</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="CorrectOption" value="C" id="optC">
+                                    <label class="form-check-label" for="optC">C</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="CorrectOption" value="D" id="optD">
+                                    <label class="form-check-label" for="optD">D</label>
+                                </div>
+                            </div>
+                            <span asp-validation-for="CorrectOption" class="text-danger"></span>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-danger" asp-controller="Question" asp-action="DeleteQuestion" asp-route-id="@Model.Id">Delete</button>
+                            <a asp-controller="Question" asp-action="ShowQuestions" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
